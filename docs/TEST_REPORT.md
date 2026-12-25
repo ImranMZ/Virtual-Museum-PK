@@ -2,7 +2,7 @@
 
 **Project:** The Virtual Museum · Where History Walks With You  
 **Dates:** 25–26 December 2026 (local time)  
-**Status of this report:** Verified local results. The live Vercel production URL has **not** been tested yet because the Vercel project has not been created (see *Deployment status*).
+**Status of this report:** Verified local results plus published GitHub repository/release checks. The live Vercel production URL has **not** been created or tested yet (see *Deployment status*).
 
 ## Environment
 
@@ -79,7 +79,7 @@ Re-verified after the final source edits:
 - **Responsive entrance:** 1440×900, 1280×720, 768×1024, 390×844, 360×740, 320×640, 844×390 — no horizontal/vertical overflow; the four links sat on one row at every tested width; at 320×640 the note wraps to two lines within the viewport.
 - **Touch-aware copy:** at 390×844 with coarse pointer, registration hint reads "Drag the lower-left stick or tap a destination to move…", entry toast reads "Drag the lower-left stick or tap a destination to walk", and the near prompt omits the `E` keycap ("Nearest gallery").
 - **Trailer dialog & guide on mobile (390×844):** dialog rect 12–378 × 218–626, no internal scrolling; guide scrolls inside the dialog.
-- **Offline artifacts:** rebuilt `Museum_Offline.html` loaded offline over `file://` — embedded media present, registration with coat choice, gallery entry, Minar-e-Pakistan inspection with data-URI image, no page errors; editable `index.html` over `file://` loaded 79 embedded entries. (After the final favicon inline in the standalone build, the build was re-run successfully and the data-URI icon verified in the output; the browser check above was done immediately before that one-line favicon change.)
+- **Offline artifacts:** rebuilt `Museum_Offline.html` loaded offline over `file://` — embedded media present, registration with coat choice, gallery entry, Minar-e-Pakistan inspection with data-URI image, no page errors; editable `index.html` over `file://` loaded 79 embedded entries. (After the final favicon inline in the standalone build, the build was re-run successfully and the data-URI icon verified in the output; the browser check above was done immediately before that one-line favicon change.) The final build (commit `3e5b73b`, 11,881,801 bytes) was then checked offline again: 79 embedded entries, trailer dialog shows the online-preview notice with no video/image request, zero page errors and zero failed requests; the same bytes were published as the v1.0.0 asset and re-downloaded anonymously (hash matched).
 
 ## 4. Defects found and fixed
 
@@ -96,9 +96,25 @@ Re-verified after the final source edits:
 
 ## 5. Deployment status
 
-- **GitHub:** repository updated; public release with the offline edition attached (see release page).
-- **Vercel:** **pending.** No Vercel CLI, token or existing project was available in the build environment, and creating/linking the project requires the account owner to authenticate. Once the project is created (Import Git Repository → `ImranMZ/Virtual-Museum-PK`, framework "Other", no build command, output = repository root, production branch `main`), run this report's hosted checks against the generated HTTPS URL, including trailer playback and direct URL / refresh behavior.
-- After the live URL is known, `og:image` / `twitter:image` should be set to its absolute URL (`https://<domain>/media/og-image.jpg`).
+### GitHub — published and verified (26 December 2026, local time)
+
+- **Repository:** https://github.com/ImranMZ/Virtual-Museum-PK — public. `main` was at `3e5b73b` when verified; anonymous request to the repository page returned HTTP 200, raw README returned HTTP 200, `git ls-remote` matched the local `main` commit.
+- **Release:** https://github.com/ImranMZ/Virtual-Museum-PK/releases/tag/v1.0.0 — published (not draft, not prerelease). `https://github.com/ImranMZ/Virtual-Museum-PK/releases/latest` returned HTTP 302 redirecting to the `v1.0.0` tag page (HTTP 200).
+- **Offline asset:** `Museum_Offline.html`, 11,881,801 bytes, downloaded anonymously from the public asset URL: HTTP 200, SHA-256 `B593E2117FA801BCEE0220A84F352299E1BF35D8DB3674C9E755133A9F8B5596`, identical to the local rebuilt file. In a browser with networking disabled the downloaded build's logic (same file) loaded via `file://`, exposed 79 embedded media entries, showed the offline notice from the trailer button (no video/image element, no failed requests) and produced no page errors.
+- **Source state:** `launch/polish-and-readiness` at `63a63a3`; merge commit `40773eb`; follow-up `3e5b73b` (offline trailer notice).
+- **Public-content pre-check before making the repository public:** tracked-file list reviewed (no build outputs, browser-audit scratch, secrets, exports, archives or environment files; `.playwright-mcp/`, `dist/`, `Museum_Offline.html` confirmed ignored); text scan of tracked non-vendor/non-license files for credential-like assignments returned no matches; third-party notices present in `licenses/` and inlined in the offline build.
+
+### Vercel — pending, not yet created
+
+No Vercel CLI, token, auth file or existing project was available in the build environment, and creating/linking the project requires the account owner to authenticate. Do **not** treat the website as deployed yet.
+
+Smallest next step for the owner: in the Vercel dashboard choose **Add New → Project → Import Git Repository → `ImranMZ/Virtual-Museum-PK`**, set Framework Preset to **Other**, leave the build command **empty**, root/output directory = repository root, and deploy the production branch `main`. (Or run `npx vercel login` / `npx vercel link --project virtual-museum-multan` interactively.) The project must be named `virtual-museum-multan` and must not touch the SafePath project.
+
+After the live HTTPS URL exists:
+
+1. Run this report's hosted checks against the generated HTTPS URL (including direct URL load/refresh, trailer playback, caching and console/network).
+2. Set `og:image` and `twitter:image` to the absolute URL (`https://<domain>/media/og-image.jpg`) and add `og:url`; redeploy and confirm the tags in the served HTML.
+3. Record the verified URL, date and results in this report and in the plan's progress log.
 
 ## 6. Known limitations and follow-ups
 

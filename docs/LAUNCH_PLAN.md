@@ -3,7 +3,7 @@
 **Project:** The Virtual Museum (Multan University standee concept)  
 **Source package:** `Virtual_Museum_Fixed.zip`  
 **Companion media:** supplied museum trailer (`WhatsApp Video 2026-12-25 at 6.16.09 PM.mp4`)  
-**Status:** Planning document — no source code has been changed and no deployment has been made.
+**Status:** Launch in progress (26 December 2026) — source polished, GitHub repository public, v1.0.0 offline release published and verified. Vercel deployment is still pending. See the [progress log](#10-progress-log) and [TEST_REPORT.md](TEST_REPORT.md).
 
 ---
 
@@ -58,6 +58,8 @@ These are source-derived facts, not claims that the package has already passed a
 - **Visibility:** Start private while reviewing the package, license notices, media rights and public-facing content. Make it public when those checks are complete and public source access is intended.
 
 The repository must be new and dedicated to this museum. Do not reuse, rename, repurpose or overwrite `ImranMZ/saferoute-pakistan` or its Vercel project.
+
+**Actual repository:** The repository was created as **`ImranMZ/Virtual-Museum-PK`** (https://github.com/ImranMZ/Virtual-Museum-PK) rather than the originally suggested `virtual-museum-multan`. It is dedicated to this museum, was kept private during the review, and was made public on 26 December 2026 with the owner's go-ahead. The Vercel project name remains `virtual-museum-multan`. The editable `Source/` application was promoted to the repository root; the standalone offline edition is built to an ignored path and published only as a release asset.
 
 ### Repository structure
 
@@ -268,21 +270,21 @@ These decisions are intentionally not assumed:
 
 ## 8. Completion checklist
 
-- [ ] Original ZIP and trailer preserved unchanged.
-- [ ] Source inventory and dependency audit completed.
-- [ ] Functional, responsive and accessibility audits completed.
-- [ ] Critical defects fixed and documented.
-- [ ] Trailer optimized and integrated as optional media.
-- [ ] Visitor guidance, credits, references and disclaimers checked.
-- [ ] Dedicated GitHub repository created.
-- [ ] Project files committed with clean history.
-- [ ] Dedicated Vercel project linked to the new repository.
-- [ ] Preview deployment verified.
-- [ ] Production deployment verified over HTTPS.
-- [ ] Desktop and mobile visitor journeys verified.
-- [ ] Offline edition retained and tested.
-- [ ] Test report and release notes completed.
-- [ ] Final URLs and handover notes delivered.
+- [x] Original ZIP and trailer preserved unchanged.
+- [x] Source inventory and dependency audit completed.
+- [x] Functional, responsive and keyboard-focus audits completed (screen-reader and physical-device testing not performed; see TEST_REPORT).
+- [x] Critical defects fixed and documented.
+- [x] Trailer optimized and integrated as optional media.
+- [x] Visitor guidance, credits, references and disclaimers checked.
+- [x] Dedicated GitHub repository created.
+- [x] Project files committed with clean history.
+- [ ] Dedicated Vercel project linked to the new repository (pending; needs the Vercel account owner).
+- [ ] Preview deployment verified (pending).
+- [ ] Production deployment verified over HTTPS (pending).
+- [x] Desktop and mobile (Chromium touch emulation) visitor journeys verified locally.
+- [x] Offline edition retained and tested.
+- [x] Test report and release notes completed.
+- [ ] Final URLs and handover notes delivered — source repository and offline release delivered; the live Vercel URL is pending.
 
 ---
 
@@ -294,3 +296,24 @@ These decisions are intentionally not assumed:
 - Make one coherent change at a time and record its outcome.
 - Keep SafePath entirely separate.
 - If a technical constraint prevents an action, state the exact limitation and the smallest next step; do not repeat failed steps in a loop.
+
+---
+
+## 10. Progress log
+
+### 25 December 2026 — baseline and audit
+- Inventoried the supplied ZIP; original ZIP, launch-plan copy and trailer left unchanged in Downloads.
+- Created `ImranMZ/Virtual-Museum-PK` (private) and pushed baseline commit `646eed2` importing the editable `Source/` application at the repository root; added `.gitignore` (build outputs, offline edition, hosting/secret files, browser-audit scratch); created working branch `launch/polish-and-readiness`.
+- Ran the Phase 1 browser audit (Stages 1–5) over desktop, touch-emulated mobile portrait/landscape, `file://` and standalone offline: entrance, registration, galleries, inspection (magnifier, Urdu RTL, notes, bookmarks), tours, seals/Secret Archive, photo mode, all 8 activities, 16 studies, quizzes, final challenge, certificate PDF, passport/export/import, persistence, reduced motion, audio, fullscreen.
+- Findings: coat-colour selector threw a `TypeError`; `/favicon.ico` 404; no page metadata; hosted startup pulled an 8.1 MB `src/media.js`; touch devices showed keyboard hints; focus-visible limited; no trailer/guide/privacy info at the entrance.
+
+### 26 December 2026 — polish, publish and release
+- Compressed the supplied trailer (53.1 MB 1080p) to `media/museum-trailer.mp4` (8.5 MB, 1280×720 H.264/AAC, fast-start, zero decode errors); created poster (`media/trailer-poster.jpg`) and share image (`media/og-image.jpg`).
+- Source changes (commit `63a63a3`, merged with `40773eb`): `pickCoat()` fix with `aria-pressed`; `src/media.js` loaded only on `file://` so hosted pages use cacheable `assets/` (hosted startup 11.25 MB → 6.63 MB); favicon set; meta/Open Graph/Twitter tags; theme color; noscript + 15 s loading hint; improved load-failure fallback; coarse-pointer hints; focus-visible for links/selects/textarea/magnifier; `.startlinks` separators moved to CSS so wrapped mobile rows stay tidy; entrance privacy note; "Watch trailer" poster-gated dialog with error fallback and video removal on close; expanded Visitor guide (description, privacy, interpretive artwork, offline link); clickable research links; `build_portable.py` now swaps the conditional loader, inlines the favicon data URI and asserts 79 media entries.
+- Re-verified polish in Chromium: hosted startup zero errors/failed requests/404s, no `media.js` request; trailer not requested until Play, plays 1280×720, closes cleanly, failure fallback works; guide/credits links correct; Tab focus ring on all entrance controls; entrance fits 320×640 through 1440×900 with four links on one row; touch registration/toast/near prompts; rebuilt standalone offline passes.
+- Wrote `README.md`, `docs/CONTENT_AND_CREDITS.md`, `docs/TEST_REPORT.md`; updated this plan.
+- Merged to `main`, pushed, made repository public (anonymous HTTP 200), published release `v1.0.0` with `Museum_Offline.html` (11,881,801 bytes). Follow-up commit `3e5b73b`: offline standalone trailer button now explains the trailer is an online preview instead of showing missing media; rebuilt, verified offline with zero errors/failed requests, re-uploaded asset.
+- Verified public asset download anonymously: HTTP 200, SHA-256 matches local build (`B593E2117FA801BCEE0220A84F352299E1BF35D8DB3674C9E755133A9F8B5596`); `releases/latest` redirects to `v1.0.0`.
+
+### Pending
+- Create/link the new Vercel project `virtual-museum-multan` to `ImranMZ/Virtual-Museum-PK` (no Vercel CLI, token or project existed in the build environment; needs the account owner to authenticate), deploy `main`, verify the HTTPS URL (Phase 5–6), then set absolute `og:image` / `twitter:image` (and optionally `og:url`) to the live domain and record the results in `docs/TEST_REPORT.md`.
