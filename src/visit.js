@@ -2,6 +2,15 @@
 let coat = 0,
   photoMode = false,
   lastArt = -1;
+const coarsePointer = matchMedia("(pointer: coarse)").matches,
+  releaseUrl = "https://github.com/ImranMZ/Virtual-Museum-PK/releases/latest";
+function pickCoat(i) {
+  coat = i;
+  all(".choice").forEach((x, j) => {
+    x.classList.toggle("active", j === i);
+    x.setAttribute("aria-pressed", String(j === i));
+  });
+}
 function start(guided) {
   ambience();
   chime();
@@ -13,7 +22,7 @@ function start(guided) {
   show(
     "Your museum passport",
     "Reception · Guest entry",
-    `<p>Choose a name for your passport or walk in as a guest. Your visit stays on this device.</p><form onsubmit="event.preventDefault();register(${guided})"><label for="name">Visitor name</label><input id="name" maxlength="28" placeholder="Guest" autocomplete="off"><label>Choose your coat</label><div class="row">${outfits.map((c, i) => `<button type="button" class="choice ${i === coat ? "active" : ""}" style="background:${c}" onclick="coat=${i};all('.choice').forEach(x=>x.classList.remove('active'));this.classList.add('active')" aria-label="${["Green", "Red", "Blue", "Amber"][i]} coat"></button>`).join("")}</div><div class="actions"><button class="gold">${guided ? "Choose tour" : "Enter Grand Hall"} ${icon("right")}</button></div></form><p style="margin:15px 0 0" class="muted">Move with WASD, arrow keys or a tap. Press E to examine.</p>`,
+    `<p>Choose a name for your passport or walk in as a guest. Your visit stays on this device.</p><form onsubmit="event.preventDefault();register(${guided})"><label for="name">Visitor name</label><input id="name" maxlength="28" placeholder="Guest" autocomplete="off"><label>Choose your coat</label><div class="row">${outfits.map((c, i) => `<button type="button" class="choice ${i === coat ? "active" : ""}" style="background:${c}" onclick="pickCoat(${i})" aria-pressed="${i === coat}" aria-label="${["Green", "Red", "Blue", "Amber"][i]} coat"></button>`).join("")}</div><div class="actions"><button class="gold">${guided ? "Choose tour" : "Enter Grand Hall"} ${icon("right")}</button></div></form><p style="margin:15px 0 0" class="muted">${coarsePointer ? "Drag the lower-left stick or tap a destination to move. Tap an exhibit or prompt to examine." : "Move with WASD, arrow keys or a tap. Press E to examine."}</p>`,
     "narrow",
   );
 }
@@ -34,7 +43,7 @@ function launch(g) {
     playing = true;
     setRoom(where, x, y);
     if (g) setTimeout(tours, v.motion ? 1020 : 80);
-    else toast("Walk with WASD or tap a destination · E to explore");
+    else toast(coarsePointer ? "Drag the lower-left stick or tap a destination to walk" : "Walk with WASD or tap a destination · E to explore");
   }, true);
 }
 function goHome() {
@@ -81,13 +90,14 @@ function enterRoom(n, x, y, after) {
   });
 }
 function promptNear() {
+  const key = coarsePointer ? "" : "<kbd>E</kbd> ";
   $("#near").innerHTML =
     '<button onclick="nearAction()">' +
     (closest
-      ? "<kbd>E</kbd> " +
+      ? key +
         (closest.kind === "door" ? "Enter " : closest.kind === "art" ? "Examine " : "Collect ") +
         closest.label
-      : "<kbd>E</kbd> " + (room === 4 ? "Nearest gallery" : "Nearest exhibit")) +
+      : key + (room === 4 ? "Nearest gallery" : "Nearest exhibit")) +
     "</button>";
 }
 function updateHud() {
@@ -204,15 +214,58 @@ function about() {
   show(
     "Visitor guide",
     "The Virtual Museum",
-    `<div class="grid split"><div><h3>Walk through time</h3><p>Move with WASD or the arrow keys. Hold Shift to walk faster. Approach a frame or doorway and press E, or click it to walk there. On a phone, drag the stick or tap a destination.</p><p>Walk right to see all ten exhibits in a gallery. Tap the gallery name to return to the Grand Hall.</p></div><div><h3>Make it your own</h3><p>Find four golden seals on the gallery floors, collect passport stamps and sit the final curator challenge. Completing the challenge unlocks your certificate.</p><p><kbd>M</kbd> Map &nbsp; <kbd>J</kbd> Journal &nbsp; <kbd>P</kbd> Passport<br><kbd>G</kbd> Tours &nbsp; <kbd>F</kbd> Fullscreen &nbsp; <kbd>Esc</kbd> Menu</p></div></div><div class="bottom"><small>Illustrative reconstructions and synthesized narration</small><button onclick="credits()">Credits & reading</button></div>`,
+    `<p>A self-guided, browser-based heritage experience created at Multan University of Science and Technology. Explore four galleries, examine 40 objects and collect stamps for your passport.</p><div class="grid split"><div><h3>Walk through time</h3><p>Move with WASD or the arrow keys. Hold Shift to walk faster. Approach a frame or doorway and press E, or click it to walk there. On a phone, drag the lower-left stick or tap a destination.</p><p>Walk right to see all ten exhibits in a gallery. Select the gallery name to return to the Grand Hall.</p></div><div><h3>Make it your own</h3><p>Find four golden seals on the gallery floors, collect passport stamps and sit the final curator challenge. Completing the challenge unlocks your certificate.</p><p><kbd>M</kbd> Map &nbsp; <kbd>J</kbd> Journal &nbsp; <kbd>P</kbd> Passport<br><kbd>G</kbd> Tours &nbsp; <kbd>F</kbd> Fullscreen &nbsp; <kbd>Esc</kbd> Menu</p></div><div><h3>Stays on this device</h3><p>Your name, notes and progress are saved only in this browser’s local storage, in plain text. There are no accounts, analytics or uploads. Use Settings → Export save to keep a portable copy before switching devices.</p></div><div><h3>Interpretive artwork</h3><p>Illustrations are AI-generated interpretations, not archival photographs. Inscriptions and coins are illustrative, narration is synthesized and the curator is scripted.</p></div></div><p class="muted">Prefer to play without a connection? <a href="${releaseUrl}" target="_blank" rel="noopener noreferrer">Download the standalone offline edition</a> from the GitHub release.</p><div class="bottom"><button onclick="credits()">Credits & reading</button><button onclick="trailer()">Watch trailer</button><button class="gold" onclick="closePanel()">Close</button></div>`,
   );
 }
 function credits() {
+  const refs = [
+    [
+      "UNESCO World Heritage Centre",
+      [
+        ["Archaeological Ruins at Moenjodaro", "https://whc.unesco.org/en/list/138/"],
+        ["Fort and Shalamar Gardens in Lahore", "https://whc.unesco.org/en/list/171/"],
+        ["Taj Mahal", "https://whc.unesco.org/en/list/252/"],
+      ],
+    ],
+    [
+      "The Metropolitan Museum of Art",
+      [
+        ["Geometric Patterns in Islamic Art", "https://www.metmuseum.org/essays/geometric-patterns-in-islamic-art"],
+        ["Vegetal Patterns in Islamic Art", "https://www.metmuseum.org/essays/vegetal-patterns-in-islamic-art"],
+      ],
+    ],
+    [
+      "Science Museum Group Collection",
+      [["Astrolabe", "https://collection.sciencemuseumgroup.org.uk/objects/co8558060/astrolabe"]],
+    ],
+  ];
+  const link = (url, text) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   show(
     "Credits & reading",
     "About this collection",
-    `<p>The Virtual Museum · Multan University of Science and Technology · BS Computer Science, Semester 5, Section A.</p><p>Project team as listed on the standee: Muhammad Imran (2024CSF056) and Abdul Hanan (2024CSF004). Presented to Professor Taimoor.</p><p>The galleries use AI-generated illustrations and original diagrams. These interpretive images are not archival photographs. Decorative inscriptions and coins are illustrative. English audio uses a synthesized Piper voice.</p><h3>Further reading</h3><p>UNESCO World Heritage Centre · Archaeological Ruins at Moenjodaro, Fort and Shalamar Gardens in Lahore, Taj Mahal.<br>The Metropolitan Museum of Art · Geometric Patterns in Islamic Art, Vegetal Patterns in Islamic Art.<br>Science Museum Group Collection · Astrolabe.</p><small>Built with Phaser 3, GSAP, Howler, jsPDF, Cormorant Garamond, DM Sans and Noto Naskh Arabic.</small>`,
+    `<p>The Virtual Museum · Multan University of Science and Technology · BS Computer Science, Semester 5, Section A.</p><p>Project team as listed on the standee: Muhammad Imran (2024CSF056) and Abdul Hanan (2024CSF004). Presented to Professor Taimoor.</p><p>The galleries use AI-generated illustrations and original diagrams. These interpretive images are not archival photographs. Decorative inscriptions and coins are illustrative. English audio uses a synthesized Piper voice.</p><h3>Further reading</h3><ul class="refs">${refs.map(([org, list]) => `<li><b>${org}</b><br>${list.map(([text, url]) => link(url, text)).join(" · ")}</li>`).join("")}</ul><p class="muted">Research links open external websites in a new tab.</p><small>Built with Phaser 3, GSAP, Howler, jsPDF, Cormorant Garamond, DM Sans and Noto Naskh Arabic. Third-party notices are preserved in the licenses folder of the project repository.</small>`,
   );
+}
+function trailer() {
+  show(
+    "Museum trailer",
+    "Optional preview · 40 seconds",
+    `<div id="trailerBox" class="trailer"><button type="button" class="poster" onclick="playTrailer()" aria-label="Play the 40-second museum trailer"><img src="media/trailer-poster.jpg" alt="A visitor in the Grand Hall beneath a glowing chandelier"><span class="playbadge">${icon("play")} Watch the 40-second trailer</span></button></div><p class="muted trailer-note">An optional look at the galleries and activities. The video loads only when you press play. Going offline? <a href="${releaseUrl}" target="_blank" rel="noopener noreferrer">Download the standalone edition</a>.</p>`,
+  );
+}
+function playTrailer() {
+  const box = $("#trailerBox");
+  if (!box) return;
+  const fail = () => {
+    if (box.isConnected)
+      box.innerHTML =
+        '<p>The trailer could not be loaded right now. <a href="media/museum-trailer.mp4" target="_blank" rel="noopener">Open the trailer file</a> instead.</p>';
+  };
+  box.innerHTML =
+    '<video controls autoplay playsinline preload="auto" poster="media/trailer-poster.jpg" aria-label="Museum trailer"><source src="media/museum-trailer.mp4" type="video/mp4"></video>';
+  const vid = box.querySelector("video");
+  vid.addEventListener("error", fail);
+  vid.querySelector("source").addEventListener("error", fail);
 }
 function options() {
   show(

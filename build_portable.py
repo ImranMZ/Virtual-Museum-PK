@@ -6,7 +6,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
-MIME = {".webp": "image/webp", ".woff": "font/woff", ".ttf": "font/ttf", ".mp3": "audio/mpeg"}
+MIME = {".webp": "image/webp", ".woff": "font/woff", ".ttf": "font/ttf", ".mp3": "audio/mpeg", ".svg": "image/svg+xml"}
 
 
 def data_uri(path):
@@ -22,7 +22,23 @@ def main():
     assert len(media) == 79, "Expected 38 images and 41 sound files."
     (ROOT / "src/media.js").write_text("window.embedded=" + json.dumps(media) + ";",encoding="utf-8")
     css = re.sub(r'url\("([^"]+)"\)', lambda m: 'url("' + data_uri(ROOT / m[1]) + '")',read("style.css"))
-    template = read("index.html").replace('<link rel="stylesheet" href="style.css">', '<style>'+css+'</style>')
+    # The hosted page skips src/media.js so browsers fetch the assets directly. The standalone
+    # document must always embed it, so swap the conditional loader for the plain script tag
+    # before the generic inliner runs.
+    template, swapped = re.subn(
+        r'<script>if \(location\.protocol === "file:"\) document\.write\(.*?\);</script>',
+        '<script src="src/media.js"></script>',
+        read("index.html"),
+        count=1,
+    )
+    assert swapped == 1, "Could not find the conditional media loader in index.html."
+    template = template.replace('<link rel="stylesheet" href="style.css">', '<style>'+css+'</style>')
+    template = template.replace('<link rel="icon" href="favicon.ico" sizes="48x48">\n', '')
+    template = template.replace('<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">\n', '')
+    template = template.replace(
+        '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">',
+        '<link rel="icon" href="' + data_uri(ROOT / "assets/favicon.svg") + '" type="image/svg+xml">',
+    )
     notices = "\n".join(p.read_text(encoding="utf-8") for p in sorted((ROOT/"licenses").glob("*.txt")))
     template = template.replace("</body>", "<!--\n"+notices.replace("--","- -")+"\n-->\n</body>")
     def inline(match):

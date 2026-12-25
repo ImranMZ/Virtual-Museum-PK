@@ -70,9 +70,20 @@ button:active {
   transform: scale(0.98);
 }
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+.zoom:focus-visible {
   outline: 2px solid #ffdf9c;
   outline-offset: 4px;
+}
+a {
+  color: #f3d59b;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: #fff0cf;
 }
 button:disabled {
   opacity: 0.45;
@@ -161,6 +172,41 @@ svg {
 #load svg {
   width: 84px;
   height: 84px;
+}
+#load p {
+  max-width: min(520px, 86vw);
+  margin: 0;
+  text-align: center;
+  line-height: 1.6;
+}
+#loadHelp {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+#loadHelp p {
+  font-size: 13px;
+  color: var(--dim);
+}
+.fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 20%, #312619, #0c0906 70%);
+  color: var(--cream);
+}
+.fallback h2 {
+  font-size: clamp(28px, 5vw, 44px);
+}
+.fallback p {
+  max-width: 520px;
+  color: #dfd1b9;
 }
 progress {
   width: 230px;
@@ -283,13 +329,36 @@ h1 {
 }
 .startlinks {
   margin-top: clamp(12px, 3vh, 33px);
-  color: #cc9c54;
-  font-size: 10px;
-  gap: 17px;
+  gap: 4px 17px;
+  flex-wrap: wrap;
 }
 .startlinks button {
+  position: relative;
   font-size: 14px;
   color: #f7e6c6;
+  padding: 6px 8px;
+}
+.startlinks button + button::before {
+  content: "✦";
+  content: "✦" / "";
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #cc9c54;
+  font-size: 10px;
+  line-height: 1;
+  pointer-events: none;
+}
+.entrance-note {
+  margin: 10px auto 0;
+  padding: 0 14px;
+  max-width: 640px;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: #d6c5a6;
+  text-shadow: 0 1px 6px #0b0602;
 }
 #hud {
   background: linear-gradient(#080502e8, transparent 18%, transparent 80%, #070401d6);
@@ -771,6 +840,83 @@ button.compact {
 .flex1 {
   flex: 1;
 }
+.refs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 15px;
+  display: grid;
+  gap: 10px;
+}
+.refs li {
+  margin: 0;
+  color: #dfd1b9;
+  overflow-wrap: anywhere;
+}
+.refs b {
+  color: #f1d9a8;
+}
+.trailer {
+  margin-bottom: 14px;
+}
+.trailer video,
+.trailer .poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 3px double #b88e49;
+  border-radius: 4px;
+  background: #000;
+  overflow: hidden;
+}
+.trailer video {
+  object-fit: contain;
+}
+.trailer .poster {
+  position: relative;
+  padding: 0;
+  cursor: pointer;
+}
+.trailer .poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.2s;
+}
+.trailer .poster:hover {
+  border-color: #ffdd9e;
+  color: inherit;
+  background: #000;
+}
+.trailer .poster:hover img {
+  filter: brightness(1.08);
+}
+.trailer .playbadge {
+  position: absolute;
+  left: 50%;
+  bottom: 11%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border-radius: 40px;
+  background: linear-gradient(120deg, #cf9e53, #ffdf9a 51%, #dca953);
+  color: #261805;
+  font-weight: bold;
+  font-size: clamp(12px, 2vw, 16px);
+  white-space: nowrap;
+  box-shadow:
+    0 8px 26px #000a,
+    inset 0 0 0 2px #ae732433;
+}
+.trailer .poster:hover .playbadge {
+  filter: brightness(1.1);
+  box-shadow: 0 0 26px #ffd99155;
+}
+.trailer-note {
+  margin-top: 14px;
+}
 @media (pointer: coarse) {
   #stick {
     display: flex;
@@ -863,7 +1009,19 @@ button.compact {
     min-width: 240px;
   }
   .startlinks {
-    gap: 6px;
+    gap: 2px 11px;
+  }
+  .startlinks button {
+    font-size: 13px;
+    padding: 5px 2px;
+  }
+  .startlinks button + button::before {
+    left: -9px;
+    font-size: 8px;
+  }
+  .entrance-note {
+    margin-top: 8px;
+    font-size: 11px;
   }
   #place svg,
   #bar .extra,
@@ -955,6 +1113,10 @@ button.compact {
   }
   .startlinks {
     margin-top: 5px;
+  }
+  .entrance-note {
+    margin-top: 4px;
+    font-size: 10px;
   }
   #way {
     top: 15%;

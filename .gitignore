@@ -34,3 +34,6 @@ playwright-report/
 # Local logs and visitor exports
 *.log
 *.json.save
+
+# Browser-automation scratch output (audit screenshots and scripts)
+.playwright-mcp/
