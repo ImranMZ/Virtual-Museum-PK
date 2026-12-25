@@ -247,6 +247,14 @@ function credits() {
   );
 }
 function trailer() {
+  if (location.protocol === "file:") {
+    show(
+      "Museum trailer",
+      "Optional preview · 40 seconds",
+      `<p>The 40-second trailer is an online preview and is not included in the standalone offline edition. When you are connected to the internet, open the hosted museum to watch it.</p><p class="muted">The galleries, narration and activities in this file work fully offline.</p><div class="bottom"><small>Offline edition</small><button class="gold" onclick="closePanel()">Close</button></div>`,
+    );
+    return;
+  }
   show(
     "Museum trailer",
     "Optional preview · 40 seconds",
