@@ -544,13 +544,20 @@ function gearTest(n) {
 boot().catch((e) => {
   console.error(e);
   const msg = document.createElement('p');
-  msg.textContent = e.message;
+  msg.textContent = 'The museum could not finish loading. ' + e.message;
   const reload = document.createElement('button');
   reload.textContent = 'Try again';
   reload.onclick = () => location.reload();
   const help = document.createElement('p');
-  help.textContent = location.protocol === 'file:' ?
-    'For offline play, use Museum_Offline.html or extract the complete ZIP and open index.html.' :
-    'Check your connection, then reload the museum.';
+  if (location.protocol === 'file:') {
+    help.textContent = 'For offline play, open the standalone Museum_Offline.html file.';
+  } else {
+    const a = document.createElement('a');
+    a.href = releaseUrl;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = 'Or download the standalone offline edition';
+    help.append('Check your connection, then reload the museum. ', a, '.');
+  }
   document.querySelector('#load').replaceChildren(msg,help,reload);
 });

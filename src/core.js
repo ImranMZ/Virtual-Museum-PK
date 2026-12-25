@@ -350,6 +350,7 @@ function show(title, kicker, body, type = "") {
 }
 function closePanel() {
   silence();
+  modal.querySelector("video")?.remove();
   modal.close();
   toolbar();
   if (playing) updateHud();
