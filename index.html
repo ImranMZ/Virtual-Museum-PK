@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Virtual Museum · Where History Walks With You</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="game"></div>
+<section id="home">
+ <div id="mast"><button class="bare" onclick="about()"><span data-i="arch"></span><span>Visitor guide</span></button><div class="row" id="topTools"></div></div>
+ <div id="title"><div class="eyebrow ornament">The</div><h1>Virtual Museum</h1><div class="motto">Where History Walks With You</div></div>
+ <div id="entrance">
+  <div id="access" class="row"><button class="gold" onclick="start(false)"><span data-i="arch"></span><span id="enterLabel">Enter Museum</span><span data-i="right"></span></button><button onclick="start(true)"><span data-i="compass"></span>Guided Tour</button></div>
+  <div class="row startlinks"><button class="bare" onclick="catalogue(0)">Collections</button>✦<button class="bare" onclick="passport()">My passport</button>✦<button class="bare" onclick="options()">Settings</button></div>
+ </div>
+</section>
+<div id="hud" hidden>
+ <div id="hudtop"><div id="place"></div><div id="bar" class="row"></div></div>
+ <div id="tags"></div><div id="way"></div><div id="nav"></div>
+ <div id="stick"><i></i></div>
+ <div id="hudbase"><div id="status"></div><div id="near"></div><div id="dock"></div></div>
+</div>
+<div id="curtain"></div><div id="load"><span data-i="arch"></span><div class="eyebrow">The Virtual Museum</div><progress max="6" value="0"></progress></div>
+<dialog id="panel" aria-labelledby="heading"></dialog><div id="toast" role="status"></div>
+<input type="file" id="restore" accept=".json" hidden>
+<script src="vendor/phaser.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/howler.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="src/media.js"></script>
+<script src="src/collection.js"></script>
+<script src="src/core.js"></script>
+<script src="src/stage.js"></script>
+<script src="src/visit.js"></script>
+<script src="src/lab.js"></script>
+<script src="src/activities.js"></script>
+</body></html>
