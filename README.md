@@ -4,9 +4,32 @@ A free, self-guided, browser-based heritage experience created at **Multan Unive
 
 The museum is a purely client-side static site (Phaser 3 + GSAP + Howler + jsPDF). It needs no server code, database, account or API key.
 
-- **Live website:** Vercel deployment pending — see [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for current deployment status.
+- **Live website:** https://virtual-museum-pk.vercel.app/
 - **Source repository:** https://github.com/ImranMZ/Virtual-Museum-PK
 - **Offline edition:** download `Museum_Offline.html` from the [latest GitHub release](https://github.com/ImranMZ/Virtual-Museum-PK/releases/latest) (single self-contained file, ~11 MB).
+
+## Screenshots
+
+All screenshots are taken from the live site at [virtual-museum-pk.vercel.app](https://virtual-museum-pk.vercel.app/).
+
+![The Virtual Museum entrance: four glowing gallery arches beneath the title, with Enter Museum and Guided Tour buttons](docs/screenshots/01-entrance.jpg)
+
+| Grand Hall | Pakistani Heritage gallery |
+|:---:|:---:|
+| [![Grand Hall with four gallery entrances and a visitor in a blue coat](docs/screenshots/04-grand-hall.jpg)](docs/screenshots/04-grand-hall.jpg) | [![Pakistani Heritage gallery with framed exhibits and a passport stamp notification](docs/screenshots/05-gallery.jpg)](docs/screenshots/05-gallery.jpg) |
+
+| Exhibit inspection (English) | Exhibit inspection (Urdu) |
+|:---:|:---:|
+| [![Minar-e-Pakistan exhibit panel with illustration, English label, narration control and journal note](docs/screenshots/06-exhibit.jpg)](docs/screenshots/06-exhibit.jpg) | [![The same exhibit panel with the label switched to right-to-left Urdu](docs/screenshots/07-exhibit-urdu.jpg)](docs/screenshots/07-exhibit-urdu.jpg) |
+
+| Museum trailer | Visitor guide |
+|:---:|:---:|
+| [![Museum trailer dialog showing the Grand Hall poster and a Watch the 40-second trailer button](docs/screenshots/02-trailer.jpg)](docs/screenshots/02-trailer.jpg) | [![Visitor guide dialog explaining controls, local-only storage and the interpretive-artwork note](docs/screenshots/03-visitor-guide.jpg)](docs/screenshots/03-visitor-guide.jpg) |
+
+<p align="center">
+  <img src="docs/screenshots/08-mobile-entrance.jpg" width="270" alt="The Virtual Museum entrance on a phone at 390 px width">
+  <br><sub>Mobile entrance (390 px wide)</sub>
+</p>
 
 ## What is inside
 
@@ -21,7 +44,7 @@ The museum is a purely client-side static site (Phaser 3 + GSAP + Howler + jsPDF
 
 ## Quick start
 
-**Visit the hosted site:** open the Vercel deployment URL (HTTPS).
+**Visit the hosted site:** <https://virtual-museum-pk.vercel.app/>.
 
 **Run locally from this repository:**
 
@@ -63,7 +86,7 @@ assets/               38 WebP illustrations, 41 MP3s, 5 fonts, favicon set
 vendor/               Phaser 3.90, GSAP, Howler 2.2.4, jsPDF 2.5.2
 licenses/             third-party notices (keep with any redistribution)
 media/                web trailer (museum-trailer.mp4), poster and social preview image
-docs/                 launch plan, content & credits, test report
+docs/                 launch plan, content & credits, test report, screenshots
 build_portable.py     regenerates src/media.js and Museum_Offline.html (Python 3 standard library)
 favicon.ico           legacy icon
 ```
@@ -91,7 +114,7 @@ The trailer is an **optional entrance preview**: "Watch trailer" opens a poster 
 
 ## Credits
 
-The Virtual Museum · Multan University of Science and Technology · BS Computer Science, Semester 5, Section A. Project team as listed on the standee: Muhammad Imran (2024CSF056) and Abdul Hanan (2024CSF004). Presented to Professor Taimoor.
+The Virtual Museum · Multan University of Science and Technology · BS Computer Science, Semester 5, Section A. Created by Muhammad Imran (2024CSF056). Presented to Professor Taimoor.
 
 Built with Phaser 3, GSAP, Howler, jsPDF, Cormorant Garamond, DM Sans and Noto Naskh Arabic. Third-party notices are in [`licenses/`](licenses). More detail is in [docs/CONTENT_AND_CREDITS.md](docs/CONTENT_AND_CREDITS.md).
 
