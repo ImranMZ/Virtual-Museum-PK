@@ -3,7 +3,7 @@
 **Project:** The Virtual Museum (Multan University standee concept)  
 **Source package:** `Virtual_Museum_Fixed.zip`  
 **Companion media:** supplied museum trailer (`WhatsApp Video 2026-12-25 at 6.16.09 PM.mp4`)  
-**Status:** Launch in progress (26 December 2026) — source polished, GitHub repository public, v1.0.0 offline release published and verified. Vercel deployment is still pending. See the [progress log](#10-progress-log) and [TEST_REPORT.md](TEST_REPORT.md).
+**Status:** Launched (26 December 2026) — GitHub repository public, production site live and verified at https://virtual-museum-pk.vercel.app/, v1.0.0 offline release published and verified. See the [progress log](#10-progress-log) and [TEST_REPORT.md](TEST_REPORT.md).
 
 ---
 
@@ -59,7 +59,7 @@ These are source-derived facts, not claims that the package has already passed a
 
 The repository must be new and dedicated to this museum. Do not reuse, rename, repurpose or overwrite `ImranMZ/saferoute-pakistan` or its Vercel project.
 
-**Actual repository:** The repository was created as **`ImranMZ/Virtual-Museum-PK`** (https://github.com/ImranMZ/Virtual-Museum-PK) rather than the originally suggested `virtual-museum-multan`. It is dedicated to this museum, was kept private during the review, and was made public on 26 December 2026 with the owner's go-ahead. The Vercel project name remains `virtual-museum-multan`. The editable `Source/` application was promoted to the repository root; the standalone offline edition is built to an ignored path and published only as a release asset.
+**Actual repository:** The repository was created as **`ImranMZ/Virtual-Museum-PK`** (https://github.com/ImranMZ/Virtual-Museum-PK) rather than the originally suggested `virtual-museum-multan`. It is dedicated to this museum, was kept private during the review, and was made public on 26 December 2026 with the owner's go-ahead. The production site is live at https://virtual-museum-pk.vercel.app/ on a Vercel project named `virtual-museum-pk` (not `virtual-museum-multan` as originally proposed). The editable `Source/` application was promoted to the repository root; the standalone offline edition is built to an ignored path and published only as a release asset.
 
 ### Repository structure
 
@@ -278,13 +278,13 @@ These decisions are intentionally not assumed:
 - [x] Visitor guidance, credits, references and disclaimers checked.
 - [x] Dedicated GitHub repository created.
 - [x] Project files committed with clean history.
-- [ ] Dedicated Vercel project linked to the new repository (pending; needs the Vercel account owner).
-- [ ] Preview deployment verified (pending).
-- [ ] Production deployment verified over HTTPS (pending).
-- [x] Desktop and mobile (Chromium touch emulation) visitor journeys verified locally.
+- [x] Dedicated Vercel project linked to the new repository (project `virtual-museum-pk`; a second identically named project in another scope also auto-deploys — see progress log).
+- [ ] Preview deployment verified separately (team-scoped preview/deployment URLs sit behind Vercel login; production was verified instead).
+- [x] Production deployment verified over HTTPS (https://virtual-museum-pk.vercel.app/).
+- [x] Desktop and mobile (Chromium touch emulation) visitor journeys verified locally and on production for the core entering/examining flow.
 - [x] Offline edition retained and tested.
 - [x] Test report and release notes completed.
-- [ ] Final URLs and handover notes delivered — source repository and offline release delivered; the live Vercel URL is pending.
+- [x] Final URLs and handover notes delivered — repository, offline release and live Vercel URL are in the README and TEST_REPORT.
 
 ---
 
@@ -315,5 +315,15 @@ These decisions are intentionally not assumed:
 - Merged to `main`, pushed, made repository public (anonymous HTTP 200), published release `v1.0.0` with `Museum_Offline.html` (11,881,801 bytes). Follow-up commit `3e5b73b`: offline standalone trailer button now explains the trailer is an online preview instead of showing missing media; rebuilt, verified offline with zero errors/failed requests, re-uploaded asset.
 - Verified public asset download anonymously: HTTP 200, SHA-256 matches local build (`B593E2117FA801BCEE0220A84F352299E1BF35D8DB3674C9E755133A9F8B5596`); `releases/latest` redirects to `v1.0.0`.
 
-### Pending
-- Create/link the new Vercel project `virtual-museum-multan` to `ImranMZ/Virtual-Museum-PK` (no Vercel CLI, token or project existed in the build environment; needs the account owner to authenticate), deploy `main`, verify the HTTPS URL (Phase 5–6), then set absolute `og:image` / `twitter:image` (and optionally `og:url`) to the live domain and record the results in `docs/TEST_REPORT.md`.
+### 26 December 2026 — Vercel production live and verified
+- Account owner linked the repository to Vercel. Public production URL confirmed: **https://virtual-museum-pk.vercel.app/** (HTTP 200, `Server: Vercel`, HSTS, cache HIT). Served `index.html` was byte-identical to local `main`, and served `src/visit.js` contained the polished code.
+- Production Playwright pass (desktop 1440×900 and touch-emulated mobile 390×844) against the live URL: zero page errors, zero console errors, zero failed requests, no HTTP ≥ 400, `src/media.js` not requested; entrance/links/note, visitor guide and credits, registration with coat selection, Grand Hall, map (Secret Archive disabled), Pakistani Heritage gallery with stamp, Minar-e-Pakistan inspection with image and Urdu RTL, trailer poster-only until Play then playing 1280×720 / 40.58 s and removed on close, ambience + narration audio (`atmos.mp3`, `n0.mp3`), reload → "Continue Visit" with saved progress, mobile layout with no overflow and touch navigation to an exhibit.
+- Captured eight production screenshots into `docs/screenshots/` and embedded them in `README.md`; updated README live URL; README credit line now names Muhammad Imran only at the owner's request (commit `78f752f`).
+- Pointed `og:url`, `og:image` and `twitter:image` at https://virtual-museum-pk.vercel.app/ (commit `78f752f`); after redeploy the live HTML matched local byte-for-byte, the absolute tags were present in the DOM, `media/og-image.jpg` returned 200 (168,358 bytes), and a post-deploy smoke load had zero errors.
+- Observed two Vercel projects named `virtual-museum-pk` auto-deploying this repository (teams/scopes `2024csf056-7681` and `imran4r1-4756s-projects`), both reporting success on the same commit. Public host serves the latest build; team-scoped deployment URLs require Vercel login. Recommended tidy-up: keep one linked project and remove the duplicate; no SafePath project was touched.
+
+### Follow-ups (optional, owner's discretion)
+- Decide which of the two identically named Vercel projects to keep (removing the duplicate avoids double builds).
+- Add a custom domain later if desired; update `og:url` / `og:image` / `twitter:image` if the domain changes.
+- Confirm whether `docs/CONTENT_AND_CREDITS.md` and the in-app **Credits & reading** dialog should also drop the second team member now that the README credits only Muhammad Imran (currently only the README was changed).
+- Test once on a physical phone and with a screen reader; automated checks used Chromium touch emulation.

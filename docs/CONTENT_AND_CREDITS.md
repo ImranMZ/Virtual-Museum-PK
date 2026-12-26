@@ -91,4 +91,4 @@ Favicon and share image were generated for this project from its own arch emblem
 - [x] Local-only data behaviour explained at the entrance, during registration and in the Visitor guide.
 - [x] Trailer is an optional, explicitly started preview with poster and failure fallback.
 - [x] Local browser-audit artifacts, visitor exports and build outputs excluded from Git (`.gitignore`).
-- [ ] Repository visibility (currently private → public) and any custom domain confirmed by the project owner.
+- [x] Repository is public (26 December 2026) and the site is live at https://virtual-museum-pk.vercel.app/ on the Vercel-provided subdomain; no custom domain has been configured.

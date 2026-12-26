@@ -2,14 +2,15 @@
 
 **Project:** The Virtual Museum · Where History Walks With You  
 **Dates:** 25–26 December 2026 (local time)  
-**Status of this report:** Verified local results plus published GitHub repository/release checks. The live Vercel production URL has **not** been created or tested yet (see *Deployment status*).
+**Status of this report:** Verified local results plus live checks against the GitHub repository, the v1.0.0 release asset and the Vercel production site at https://virtual-museum-pk.vercel.app/ (see *Deployment status*).
 
 ## Environment
 
 | Item | Detail |
 |---|---|
 | Repository | `ImranMZ/Virtual-Museum-PK`, branch `launch/polish-and-readiness` → `main` |
-| Hosting model under test | Static site served by `python -m http.server 8765` from the repository root (same files Vercel serves) |
+| Local hosting model | Static site served by `python -m http.server 8765` from the repository root (same files Vercel serves) |
+| Production site | https://virtual-museum-pk.vercel.app/ (Vercel static hosting over HTTPS) |
 | Browser engine | Chromium 159 via Playwright, headless |
 | Desktop viewports | 1440×900, 1280×720 |
 | Mobile/touch emulation | 390×844, 360×740, 320×640 (portrait) and 844×390 (landscape); `isMobile`, `hasTouch`, DPR 2, coarse pointer, CDP touch events |
@@ -18,7 +19,7 @@
 | Static checks | `node --check` on every file in `src/` and `vendor/`; `python build_portable.py` rebuild verification |
 | Artifacts inspected | Downloaded certificate PDF (header, page count, EOF), exported save JSON, captured photos, JPEG/PNG screenshots reviewed by eye |
 
-Not covered: physical iOS/Android devices, Safari/Firefox engines, screen readers, and the live Vercel URL.
+Not covered: physical iOS/Android devices, Safari/Firefox engines, and screen readers.
 
 ## 1. Functional audit (baseline experience)
 
@@ -104,17 +105,18 @@ Re-verified after the final source edits:
 - **Source state:** `launch/polish-and-readiness` at `63a63a3`; merge commit `40773eb`; follow-up `3e5b73b` (offline trailer notice).
 - **Public-content pre-check before making the repository public:** tracked-file list reviewed (no build outputs, browser-audit scratch, secrets, exports, archives or environment files; `.playwright-mcp/`, `dist/`, `Museum_Offline.html` confirmed ignored); text scan of tracked non-vendor/non-license files for credential-like assignments returned no matches; third-party notices present in `licenses/` and inlined in the offline build.
 
-### Vercel — pending, not yet created
+### Vercel — live and verified (26 December 2026, local time)
 
-No Vercel CLI, token, auth file or existing project was available in the build environment, and creating/linking the project requires the account owner to authenticate. Do **not** treat the website as deployed yet.
-
-Smallest next step for the owner: in the Vercel dashboard choose **Add New → Project → Import Git Repository → `ImranMZ/Virtual-Museum-PK`**, set Framework Preset to **Other**, leave the build command **empty**, root/output directory = repository root, and deploy the production branch `main`. (Or run `npx vercel login` / `npx vercel link --project virtual-museum-multan` interactively.) The project must be named `virtual-museum-multan` and must not touch the SafePath project.
-
-After the live HTTPS URL exists:
-
-1. Run this report's hosted checks against the generated HTTPS URL (including direct URL load/refresh, trailer playback, caching and console/network).
-2. Set `og:image` and `twitter:image` to the absolute URL (`https://<domain>/media/og-image.jpg`) and add `og:url`; redeploy and confirm the tags in the served HTML.
-3. Record the verified URL, date and results in this report and in the plan's progress log.
+- **Live URL:** https://virtual-museum-pk.vercel.app/ — HTTP 200, `Server: Vercel`, `X-Vercel-Cache: HIT`, HSTS header present. The public host is attached to a Vercel project named `virtual-museum-pk`, created/linked by the account owner after the local polish work.
+- **Deployment is current:** the served `/` was byte-identical to the repository `index.html` on `main` at the time of testing (4,612 bytes, SHA-256 `E37BCA1747B6418231C2FCE2AFE076B8A15D2C2D92A8B3E95CE8ED0A1737AD37`), and the served `src/visit.js` contained `pickCoat()` and the offline trailer notice. Direct asset requests (`/favicon.ico`, `/assets/favicon.svg`, `/assets/work0.webp`) returned 200 with the expected content types; unknown paths returned 404.
+- **Duplicate auto-deploy observation:** commit statuses showed two Vercel projects named `virtual-museum-pk` deploying this repository — one in team `2024csf056-7681` and one in team `imran4r1-4756s-projects` — and both reported `success` for the tested commit. The public host `virtual-museum-pk.vercel.app` served the latest build; the team-scoped deployment/branch URLs prompted for a Vercel login (deployment protection is on for those URLs). Because both projects deploy from the same `main`, production stayed current; unlinking the extra project is a recommended tidy-up. No existing SafePath project was changed.
+- **Production desktop checks (Chromium 159, 1440×900, HTTPS, fresh storage):** ready in ~2.9 s with zero page errors, zero console errors, zero failed requests and no HTTP ≥ 400; `src/media.js` was not requested and `window.embedded` was undefined; the four entrance links and privacy note were present; Visitor guide and Credits & reading opened; registration with coat choice (Blue active with `aria-pressed`) entered the Grand Hall (`room 4`); the map listed galleries with Secret Archive disabled; Pakistani Heritage opened (`room 0`, 10 tags, passport stamp recorded); Minar-e-Pakistan opened with its illustration loaded, and the Urdu toggle set `#desc` to `dir="rtl"` with Noto Naskh; a page reload showed "Continue Visit" and resumed with saved name, coat and discovered progress.
+- **Trailer on production:** while the poster dialog was open there was no `<video>` element and no `museum-trailer.mp4` request in the network log; clicking the poster requested the MP4 as media and played it — `readyState 4`, `currentTime` advancing, 40.58 s, 1280×720, `paused: false`, no media error. Escape closed the dialog and removed the video element.
+- **Audio on production:** `atmos.mp3` ambience was playing on entry (`Howler.ctx.state = "running"`); inspecting Minar-e-Pakistan and choosing Listen fetched and played `n0.mp3` with the position advancing.
+- **Production mobile checks (390×844, touch emulation, DPR 2):** the entrance fit the viewport with no horizontal or vertical overflow and all four links on one row; "Watch trailer" opened the poster dialog with no video element; registration showed the touch-specific hint; coat selection and entry worked; the hall's near prompt omitted the `E` keycap; map, gallery and exhibit opened by tap; the Pakistan Monument exhibit opened with its image loaded and no horizontal overflow.
+- **Screenshots:** eight screenshots in `docs/screenshots/` were captured from the live URL during this production pass and are embedded in the README (entrance, trailer, visitor guide, Grand Hall, gallery, English/Urdu exhibit inspection, mobile entrance).
+- **Social metadata:** follow-up commit `78f752f` sets `og:image` and `twitter:image` to `https://virtual-museum-pk.vercel.app/media/og-image.jpg` and adds `og:url`. After redeploy the served `index.html` was byte-identical to the local file (SHA-256 `D1A318F443138EB5BF58F176C3D6BB899B9C8C7A1E6D71D4C3217FC7F445B4D9`) and the live page's DOM exposed the absolute tags; `https://virtual-museum-pk.vercel.app/media/og-image.jpg` returned HTTP 200, `image/jpeg`, 168,358 bytes. A post-deploy browser smoke load showed zero errors and the trailer poster at 1280×720.
+- **What was re-run where:** production checks covered startup, entrance, guide/credits, trailer, registration/coat, Grand Hall, map, gallery, exhibit inspection (image, Urdu, narration), ambience and reload persistence, on desktop and touch-mobile. The deeper gameplay paths (all 8 activities, 16 studies, quizzes, final challenge, certificate, passport export/import, photo mode, Secret Archive) were exercised in the local audit against the same code; they were not replayed step-by-step on the live host.
 
 ## 6. Known limitations and follow-ups
 
@@ -122,4 +124,6 @@ After the live HTTPS URL exists:
 - Automated screen-reader testing (NVDA/VoiceOver) was not performed; keyboard focus visibility and semantic labels were checked.
 - The complete end-to-end journey suite was run on the launch baseline; after the polish edits, startup, registration/coat, entry, trailer, guide/credits, focus, responsive and offline artifact checks were re-run and passed. Gallery, activity and quiz code was not changed after the functional audit apart from the coat selector and trailer cleanup.
 - The offline-edition link points to `https://github.com/ImranMZ/Virtual-Museum-PK/releases/latest`; it resolves for public visitors only when the repository is public and the release is published.
-- Local server timing figures are from `python -m http.server` on the development machine and are indicative only; Vercel's CDN performance will differ.
+- Local server timing figures are from `python -m http.server` on the development machine; the production ready time (~2.9 s) was measured on the same development machine over HTTPS and will vary by visitor location and connection.
+- Two Vercel projects (`2024csf056-7681/virtual-museum-pk` and `imran4r1-4756s-projects/virtual-museum-pk`) were both auto-deploying this repository at the time of testing; both built the same code, but only one should be kept to avoid duplicate builds.
+- README credits were updated on the owner's request to name Muhammad Imran only; `docs/CONTENT_AND_CREDITS.md` and the in-app Credits & reading dialog still list the two-person project team as supplied. This is an intentional pending owner decision, not an oversight in the README.
